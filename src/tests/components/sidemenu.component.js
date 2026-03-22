@@ -1,0 +1,21 @@
+class SideMenuComponent {
+  get rootEl() {
+    return $("#plannerSiderBar");
+  }
+
+  get name() {
+    return this.rootEl.$(".name");
+    // return $(".dock .name");
+  }
+
+  items(param) {
+    const selectors = {
+      dashboard: '[routerlink="/dashboard"]',
+      schedule: '[routerlink="/calendar"]',
+      doctors: '[routerlink="/doctors"]',
+    };
+    return this.rootEl.$(`${selectors[param.toLowerCase()]}`);
+  }
+}
+
+module.exports = SideMenuComponent;
